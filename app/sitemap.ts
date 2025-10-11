@@ -15,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const categoriesSitmap = [];
 
-  for (const category of categories.data) {
+  for (const category of categories.data as Category[]) {
     // Get total pages for this category
     const paginationData = await fetch(
       `${STRAPI_URL}/api/articles?filters[category][slug][$eq]=${category.slug}&pagination[pageSize]=3`
@@ -46,6 +46,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${BASE_URL}`,
       lastModified: new Date(),
       changeFrequency: "weekly",
+      priority: 1,
+    },
+    {
+      url: `${BASE_URL}/about`,
+      lastModified: new Date(),
+      changeFrequency: "yearly",
       priority: 1,
     },
     ...categoriesSitmap,
