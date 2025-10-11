@@ -37,22 +37,22 @@ export async function generateStaticParams() {
   // First, fetch all categories
   const categoriesRes = await fetch(`${STRAPI_URL}/api/categories`);
   const categoriesData = await categoriesRes.json();
-  const categories = categoriesData.data;
+  const categories: Category[] = categoriesData.data;
 
   // Then, for each category, fetch the total number of articles
   const params = [];
 
   for (const category of categories) {
     const articlesRes = await fetch(
-      `${STRAPI_URL}/api/articles?filters[category][slug][$eq]=${category.attributes.slug}&pagination[pageSize]=3`
+      `${STRAPI_URL}/api/articles?filters[category][slug][$eq]=${category.slug}&pagination[pageSize]=3`
     );
     const articlesData = await articlesRes.json();
-    const totalPages = Math.ceil(articlesData.meta.pagination.total / 6);
+    const totalPages = articlesData.meta.pagination.total
 
     // Generate params for each page of each category
     for (let page = 1; page <= totalPages; page++) {
       params.push({
-        slug: category.attributes.slug,
+        slug: category.slug,
         page: page.toString(),
       });
     }
