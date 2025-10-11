@@ -11,6 +11,8 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
+export const revalidate = 60
+
 export async function generateStaticParams() {
   const { data }: { data: Article[] } = await fetch(
     `${STRAPI_URL}/api/articles?populate=*`

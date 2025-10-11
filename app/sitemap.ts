@@ -5,6 +5,8 @@ import type { MetadataRoute } from "next";
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL;
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
+export const revalidate = 60
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const categories = await fetch(`${STRAPI_URL}/api/categories`).then((res) =>
     res.json()

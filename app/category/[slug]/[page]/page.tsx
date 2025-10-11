@@ -29,6 +29,8 @@ import {
 // Define Strapi URL
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL;
 
+export const revalidate = 60
+
 type Props = {
   params: Promise<{ slug: string; page: number }>;
 };
