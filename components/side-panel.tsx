@@ -80,7 +80,7 @@ export default async function SidePanel({
                   {categories.map((category) => (
                     <Link
                       key={category.name}
-                      href={`/category/${category.slug}`}
+                      href={`/category/${category.slug}/1`}
                       className="flex items-center px-4 py-2 text-sm text-foreground/60 hover:text-foreground rounded-lg hover:bg-primary/5 transition-all group relative overflow-hidden"
                     >
                       <span className="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />

@@ -13,12 +13,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     res.json()
   );
 
-  const categoriesSitmap = categories.data.map((category: Category) => ({
-    url: `${BASE_URL}/category/${category.slug}`,
-    lastModified: `${category.updatedAt}`,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
+  const categoriesSitmap = [];
+
+  for (const category of categories.data) {
+    // Get total pages for this category
+    const paginationData = await fetch(
+      `${STRAPI_URL}/api/articles?filters[category][slug][$eq]=${category.slug}&pagination[pageSize]=3`
+    ).then((res) => res.json());
+
+    const totalPages = paginationData.meta.pagination.pageCount;
+
+    // Generate paths for each page of the category
+    for (let page = 1; page <= totalPages; page++) {
+      categoriesSitmap.push({
+        url: `${BASE_URL}/category/${category.slug}/${page.toString()}`,
+        lastModified: `${category.updatedAt}`,
+        changeFrequency: "weekly",
+        priority: 0.8,
+      });
+    }
+  }
 
   const articlesSitmap = articles.data.map((article: Article) => ({
     url: `${BASE_URL}/blog/${article.slug}`,

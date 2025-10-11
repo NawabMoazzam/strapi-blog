@@ -17,8 +17,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default:"My Blog",
-    template: "%s - My Blog"
+    default:"Strapi Blog",
+    template: "%s - Strapi Blog"
   },
   description: "My first ever Blog",
 };

@@ -4,6 +4,7 @@ import { Navbar } from "./navbar";
 import { CategoryProps } from "./navbar";
 import { Category } from "@/lib/types";
 import SidePanel from "./side-panel";
+import Image from "next/image";
 
 // Define Strapi URL
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL;
@@ -16,7 +17,7 @@ export default async function Header() {
   const categories: CategoryProps[] = data.map((category: Category) => {
     return {
       title: category.name,
-      href: `/category/${category.slug}`,
+      href: `/category/${category.slug}/1`,
       description: category.description,
     };
   });
@@ -26,9 +27,16 @@ export default async function Header() {
       <div className="flex h-16 items-center justify-between px-4 md:px-8">
         <Link
           href={"/"}
-          className="text-xl font-bold tracking-tighter hover:text-primary transition-colors"
+          className="flex items-center gap-3 text-xl font-bold tracking-tighter hover:text-primary transition-colors"
         >
-          LOGO
+          <Image
+            src={"/logo.png"}
+            alt="Logo"
+            width={300}
+            height={300}
+            className="h-10 w-auto rounded-md"
+          />
+          Strapi Blog
         </Link>
         <Navbar categories={categories} />
         <div className="flex items-center gap-2">
