@@ -34,31 +34,30 @@ type Props = {
 };
 
 export async function generateStaticParams() {
-  // First, fetch all categories
-  const categoriesRes = await fetch(`${STRAPI_URL}/api/categories`);
-  const categoriesData = await categoriesRes.json();
-  const categories: Category[] = categoriesData.data;
+  const { data }: { data: Category[] } = await fetch(
+    `${STRAPI_URL}/api/categories`
+  ).then((res) => res.json());
 
-  // Then, for each category, fetch the total number of articles
-  const params = [];
+  const paths = [];
 
-  for (const category of categories) {
-    const articlesRes = await fetch(
+  for (const category of data) {
+    // Get total pages for this category
+    const paginationData = await fetch(
       `${STRAPI_URL}/api/articles?filters[category][slug][$eq]=${category.slug}&pagination[pageSize]=3`
-    );
-    const articlesData = await articlesRes.json();
-    const totalPages = articlesData.meta.pagination.total
+    ).then((res) => res.json());
 
-    // Generate params for each page of each category
+    const totalPages = paginationData.meta.pagination.pageCount;
+
+    // Generate paths for each page of the category
     for (let page = 1; page <= totalPages; page++) {
-      params.push({
+      paths.push({
         slug: category.slug,
         page: page.toString(),
       });
     }
   }
 
-  return params;
+  return paths;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
