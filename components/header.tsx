@@ -23,7 +23,7 @@ export default async function Header() {
   });
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-xs bg-background/80 border-b border-border/40 supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 backdrop-blur-xs bg-muted/30 border-b border-border/40 supports-[backdrop-filter]:bg-muted/30">
       <div className="flex h-16 items-center justify-between px-4 md:px-8">
         <Link
           href={"/"}

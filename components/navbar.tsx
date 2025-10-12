@@ -62,7 +62,7 @@ export function Navbar({ categories }: { categories: CategoryProps[] }) {
 
         <NavigationMenuItem>
           <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-            <Link href="/" className={linkClass}>
+            <Link href="/about" className={linkClass}>
               Contact
             </Link>
           </NavigationMenuLink>

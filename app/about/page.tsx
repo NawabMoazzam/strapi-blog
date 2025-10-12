@@ -45,7 +45,7 @@ export default function AboutPage() {
                     Contact Me
                   </Link>
                 </Button>
-                <div className="flex items-center gap-3">
+                {/* <div className="flex items-center gap-3">
                   <Button variant="ghost" size="icon" asChild className="rounded-full">
                     <Link href="https://github.com/yourusername" target="_blank">
                       <GithubIcon className="h-5 w-5" />
@@ -61,7 +61,7 @@ export default function AboutPage() {
                       <TwitterIcon className="h-5 w-5" />
                     </Link>
                   </Button>
-                </div>
+                </div> */}
               </div>
             </div>
           </div>

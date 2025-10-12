@@ -45,7 +45,7 @@ export default async function Home() {
             <div className="flex flex-col justify-center gap-6">
               <div className="flex items-center gap-3">
                 <Link
-                  href={`/blog/category/${featuredArticle.category.slug}`}
+                  href={`/category/${featuredArticle.category.slug}/1`}
                   className="rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary hover:bg-primary/20 transition-colors"
                 >
                   {featuredArticle.category.name}
@@ -89,7 +89,7 @@ export default async function Home() {
             {categories.map((category) => (
               <Link
                 key={category.id}
-                href={`/blog/category/${category.slug}`}
+                href={`/category/${category.slug}/1`}
                 className="group relative overflow-hidden rounded-lg aspect-[4/3] bg-gradient-to-br from-primary/80 to-primary"
               >
                 <div className="absolute inset-0 bg-black/30 transition-opacity group-hover:opacity-0" />

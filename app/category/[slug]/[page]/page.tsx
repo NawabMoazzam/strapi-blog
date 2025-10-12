@@ -1,6 +1,5 @@
 import { Article, Category } from "@/lib/types";
 import { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   Card,
@@ -25,6 +24,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
+import { StrapiImage } from "@/components/strapi-image";
 
 // Define Strapi URL
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL;
@@ -113,9 +113,9 @@ export default async function BlogsPage({ params }: Props) {
               className="bg-background shadow-md rounded-lg overflow-hidden"
             >
               <CardHeader>
-                <Image
+                <StrapiImage
                   className="w-full h-48 object-cover rounded-md"
-                  src={STRAPI_URL + article.cover.url}
+                  src={article.cover.url}
                   alt={article.title}
                   width={180}
                   height={38}

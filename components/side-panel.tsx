@@ -106,7 +106,7 @@ export default async function SidePanel({
             {/* Contact Link */}
             <div className="px-1">
               <Link
-                href="/"
+                href="/about"
                 className="flex items-center gap-3 text-foreground/60 hover:text-foreground px-4 py-3 rounded-lg hover:bg-primary/5 transition-all group relative overflow-hidden"
               >
                 <span className="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
