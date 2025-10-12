@@ -2,10 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  
-  // Allow images from localhost
+
   images: {
-    domains: ["localhost"],
+    remotePatterns: [new URL('https://bold-chicken-0832cb62fe.media.strapiapp.com/**')],
   },
 };
 
