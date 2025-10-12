@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   
   // Allow images from localhost
   images: {
-    domains: ["localhost","https://bold-chicken-0832cb62fe.strapiapp.com"],
+    domains: ["localhost","bold-chicken-0832cb62fe.strapiapp.com"],
   },
 };
 
