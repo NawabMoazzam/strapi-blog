@@ -15,12 +15,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const revalidate = 3600 // revalidate new data after every 1 hour
+
 export const metadata: Metadata = {
   title: {
     default:"Strapi Blog",
     template: "%s - Strapi Blog"
   },
-  description: "My first ever Blog",
+  description: "A fully responsive, feature-rich blog platform built with Next.js 15, TypeScript, Tailwind CSS, and powered by Strapi CMS for content management.",
 };
 
 export default function RootLayout({

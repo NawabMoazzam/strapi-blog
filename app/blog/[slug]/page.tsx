@@ -11,18 +11,14 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
-export const revalidate = 60
-
 export async function generateStaticParams() {
   const { data }: { data: Article[] } = await fetch(
     `${STRAPI_URL}/api/articles?populate=*`
   ).then((res) => res.json());
-  return data.map(({ slug }) => ({ slug }));
+  return data.map(({ slug }) => ({ slug })).slice(0, 30);
 }
 
-export async function generateMetadata(
-  { params }: Props
-): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const slug = (await params).slug;
 
   // fetch post information

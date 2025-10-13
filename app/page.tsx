@@ -8,7 +8,9 @@ import { StrapiImage } from "@/components/strapi-image";
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL;
 
 async function getLatestArticles(): Promise<Article[]> {
-  const res = await fetch(`${STRAPI_URL}/api/articles?populate=*&sort=publishedAt:desc&pagination[limit]=6`);
+  const res = await fetch(
+    `${STRAPI_URL}/api/articles?populate=*&sort=publishedAt:desc&pagination[limit]=10`
+  );
   const data = await res.json();
   return data.data;
 }
@@ -139,7 +141,10 @@ export default async function Home() {
                     </span>
                     <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
                       <Clock3Icon className="h-3 w-3" />
-                      {new Date(article.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                      {new Date(article.publishedAt).toLocaleDateString(
+                        "en-US",
+                        { month: "short", day: "numeric", year: "numeric" }
+                      )}
                     </span>
                   </div>
                   <h3 className="line-clamp-2 text-xl font-semibold group-hover:text-primary transition-colors">
@@ -160,7 +165,8 @@ export default async function Home() {
         <div className="mx-auto w-full max-w-3xl px-5 py-16 text-center">
           <h2 className="mb-4 text-2xl font-bold">Stay in the Know</h2>
           <p className="mb-8 text-muted-foreground">
-            Subscribe to our newsletter for weekly updates on the latest stories and insights.
+            Subscribe to our newsletter for weekly updates on the latest stories
+            and insights.
           </p>
           <form className="flex gap-2 sm:mx-auto sm:max-w-md">
             <input

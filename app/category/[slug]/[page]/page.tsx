@@ -29,8 +29,6 @@ import { StrapiImage } from "@/components/strapi-image";
 // Define Strapi URL
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL;
 
-export const revalidate = 60
-
 type Props = {
   params: Promise<{ slug: string; page: number }>;
 };
@@ -59,7 +57,7 @@ export async function generateStaticParams() {
     }
   }
 
-  return paths;
+  return paths.slice(0, 10);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
