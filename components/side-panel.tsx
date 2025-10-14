@@ -1,16 +1,33 @@
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
+import dynamic from "next/dynamic";
+
+const Sheet = dynamic(() =>
+  import("@/components/ui/sheet").then((mod) => mod.Sheet)
+);
+const SheetContent = dynamic(() =>
+  import("@/components/ui/sheet").then((mod) => mod.SheetContent)
+);
+const SheetDescription = dynamic(() =>
+  import("@/components/ui/sheet").then((mod) => mod.SheetDescription)
+);
+const SheetHeader = dynamic(() =>
+  import("@/components/ui/sheet").then((mod) => mod.SheetHeader)
+);
+const SheetTitle = dynamic(() =>
+  import("@/components/ui/sheet").then((mod) => mod.SheetTitle)
+);
+const SheetTrigger = dynamic(() =>
+  import("@/components/ui/sheet").then((mod) => mod.SheetTrigger)
+);
+
+const Collapsible = dynamic(() =>
+  import("@/components/ui/collapsible").then((mod) => mod.Collapsible)
+);
+const CollapsibleContent = dynamic(() =>
+  import("@/components/ui/collapsible").then((mod) => mod.CollapsibleContent)
+);
+const CollapsibleTrigger = dynamic(() =>
+  import("@/components/ui/collapsible").then((mod) => mod.CollapsibleTrigger)
+);
 import {
   ChevronDownIcon,
   ContactIcon,

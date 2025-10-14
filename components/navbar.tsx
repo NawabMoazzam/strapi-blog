@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { CategoryProps } from "@/lib/types";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -14,12 +15,6 @@ import {
 
 const linkClass =
   "transition-all duration-500 relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-primary after:transition-all hover:after:w-full";
-
-export interface CategoryProps {
-  title: string;
-  href: string;
-  description: string;
-}
 
 export function Navbar({ categories }: { categories: CategoryProps[] }) {
   return (

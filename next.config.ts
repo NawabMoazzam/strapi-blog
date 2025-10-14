@@ -4,7 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
 
   images: {
-    remotePatterns: [new URL('https://bold-chicken-0832cb62fe.media.strapiapp.com/**')],
+    // domains:["localhost"],
+    remotePatterns: [new URL('https://jolly-flame-2138b8d190.media.strapiapp.com/**')],
   },
 };
 

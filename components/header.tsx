@@ -1,10 +1,15 @@
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ModeToggle } from "./theme-button";
-import { Navbar } from "./navbar";
-import { CategoryProps } from "./navbar";
+// import { ModeToggle } from "./theme-button";
+// import { Navbar } from "./navbar";
+import { CategoryProps } from "@/lib/types";
 import { Category } from "@/lib/types";
 import SidePanel from "./side-panel";
 import Image from "next/image";
+const Navbar = dynamic(() => import("./navbar").then((mod) => mod.Navbar));
+const ModeToggle = dynamic(() =>
+  import("./theme-button").then((mod) => mod.ModeToggle)
+);
 
 // Define Strapi URL
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL;

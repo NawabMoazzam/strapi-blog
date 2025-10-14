@@ -1,5 +1,5 @@
 "use client";
-import { useRouter } from "nextjs-toploader/app";
+import { useRouter } from "next/navigation";
 
 export default function Admin() {
   const router = useRouter();
