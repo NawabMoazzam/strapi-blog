@@ -1,18 +1,25 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
+import { ClientProviders } from "@/components/client-providers";
 import Header from "@/components/header";
-import NextTopLoader from "nextjs-toploader";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
+  preload: true,
+  adjustFontFallback: true, // Add this
+  fallback: ['system-ui', 'arial'], // Add thi
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
+  preload: false,
+  adjustFontFallback: true, // Add this
+  fallback: ['system-ui', 'arial'], // Add thi
 });
 
 export const revalidate = 3600; // revalidate new data after every 1 hour
@@ -33,19 +40,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="dns-prefetch" href={process.env.NEXT_PUBLIC_STRAPI_URL} />
+        <link rel="preconnect" href={process.env.NEXT_PUBLIC_STRAPI_URL} />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <NextTopLoader color="var(--primary)" showSpinner={false} />
-          <Header />
+        <ClientProviders header={<Header />}>
           {children}
-        </ThemeProvider>
+        </ClientProviders>
       </body>
     </html>
   );

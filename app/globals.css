@@ -123,4 +123,12 @@
     @apply bg-background text-foreground;
     letter-spacing: var(--tracking-normal);
   }
+  
+  article, section {
+    contain: layout style paint;
+  }
+  
+  img {
+    content-visibility: auto;
+  }
 }

@@ -5,6 +5,7 @@ interface StrapiImageProps {
   alt: string | null;
   className?: string;
   [key: string]: string | number | boolean | undefined | null;
+  priority?: boolean;
 }
 
 function getStrapiURL() {
@@ -22,6 +23,7 @@ export function StrapiImage({
   src,
   alt,
   className,
+  priority = false,
   ...rest
 }: Readonly<StrapiImageProps>) {
   const imageUrl = getStrapiMedia(src);
@@ -32,6 +34,11 @@ export function StrapiImage({
       src={imageUrl}
       alt={alt || "No alt text provided."}
       className={className}
+      priority={priority}
+      loading={priority ? "eager" : "lazy"}
+      decoding="async"
+      quality={85}
+      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
       {...rest}
     />
   );

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Article, Category } from "@/lib/types";
-import { Clock3Icon } from "lucide-react";
 import { StrapiImage } from "@/components/strapi-image";
+import { Clock3 } from "lucide-react";
 
 // Define Strapi URL
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL;
@@ -41,6 +41,8 @@ export default async function Home() {
                 src={featuredArticle.cover.url}
                 alt={featuredArticle.title}
                 fill
+                priority={true}
+                loading="eager"
                 className="object-cover transition-transform duration-300 hover:scale-105"
               />
             </div>
@@ -53,7 +55,7 @@ export default async function Home() {
                   {featuredArticle.category.name}
                 </Link>
                 <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                  <Clock3Icon className="h-4 w-4" />
+                  <Clock3 className="h-4 w-4" />
                   {new Date(featuredArticle.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
                 </span>
               </div>
@@ -140,7 +142,7 @@ export default async function Home() {
                       {article.category.name}
                     </span>
                     <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <Clock3Icon className="h-3 w-3" />
+                      <Clock3 className="h-3 w-3" />
                       {new Date(article.publishedAt).toLocaleDateString(
                         "en-US",
                         { month: "short", day: "numeric", year: "numeric" }

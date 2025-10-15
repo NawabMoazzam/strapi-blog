@@ -1,7 +1,5 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
-// import { ModeToggle } from "./theme-button";
-// import { Navbar } from "./navbar";
 import { CategoryProps } from "@/lib/types";
 import { Category } from "@/lib/types";
 import SidePanel from "./side-panel";

@@ -1,33 +1,18 @@
-import dynamic from "next/dynamic";
+"use client";
 
-const Sheet = dynamic(() =>
-  import("@/components/ui/sheet").then((mod) => mod.Sheet)
-);
-const SheetContent = dynamic(() =>
-  import("@/components/ui/sheet").then((mod) => mod.SheetContent)
-);
-const SheetDescription = dynamic(() =>
-  import("@/components/ui/sheet").then((mod) => mod.SheetDescription)
-);
-const SheetHeader = dynamic(() =>
-  import("@/components/ui/sheet").then((mod) => mod.SheetHeader)
-);
-const SheetTitle = dynamic(() =>
-  import("@/components/ui/sheet").then((mod) => mod.SheetTitle)
-);
-const SheetTrigger = dynamic(() =>
-  import("@/components/ui/sheet").then((mod) => mod.SheetTrigger)
-);
-
-const Collapsible = dynamic(() =>
-  import("@/components/ui/collapsible").then((mod) => mod.Collapsible)
-);
-const CollapsibleContent = dynamic(() =>
-  import("@/components/ui/collapsible").then((mod) => mod.CollapsibleContent)
-);
-const CollapsibleTrigger = dynamic(() =>
-  import("@/components/ui/collapsible").then((mod) => mod.CollapsibleTrigger)
-);
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 import {
   ChevronDownIcon,
   ContactIcon,
@@ -39,14 +24,14 @@ import {
 import { Category } from "@/lib/types";
 import Link from "next/link";
 
-export default async function SidePanel({
+export default function SidePanel({
   categories,
 }: {
   categories: Category[];
 }) {
   return (
     <Sheet>
-      <SheetTrigger className="hover:opacity-75 transition-opacity sm:hidden">
+      <SheetTrigger className="hover:opacity-75 transition-opacity sm:hidden" aria-label="Menu">
         <MenuIcon className="h-5 w-5" />
       </SheetTrigger>
       <SheetContent className="w-[320px] p-0">

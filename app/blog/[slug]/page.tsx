@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { Article, Block } from "@/lib/types";
-import BlockRenderer from "@/components/block-renderer";
+const BlockRenderer = dynamic(() => import('@/components/block-renderer'), {
+  ssr: true,
+  loading: () => <div className="animate-pulse space-y-4">
+    <div className="h-32 bg-muted rounded" />
+  </div>
+});
 import { StrapiImage } from "@/components/strapi-image";
 import { Badge } from "@/components/ui/badge";
+import dynamic from "next/dynamic";
 
 // Define Strapi URL
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL;
